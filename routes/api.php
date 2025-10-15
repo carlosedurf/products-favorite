@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Clients\ClientDeleteController;
 use App\Http\Controllers\Clients\ClientUpdateController;
 use App\Http\Controllers\CreateClientController;
 use Illuminate\Http\Request;
@@ -16,5 +17,6 @@ Route::post('/login', LoginController::class)->name('login');
 Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('client')->group(function () {
         Route::put('/{user}', ClientUpdateController::class)->name('clients.update');
+        Route::delete('/', ClientDeleteController::class)->name('clients.delete');
     });
 });
