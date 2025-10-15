@@ -6,6 +6,7 @@ use App\Http\Controllers\Clients\ClientDeleteController;
 use App\Http\Controllers\Clients\ClientUpdateController;
 use App\Http\Controllers\CreateClientController;
 use App\Http\Controllers\Products\ProductListController;
+use App\Http\Controllers\Products\RemoveFavoriteProductClientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,5 +26,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/', ProductListController::class)->name('products.list');
         Route::post('add-to-favorite/{productId}', ClientAddFavoriteProductController::class)
             ->name('clients.add-favorite-product');
+        Route::delete('remove-from-favorite/{productId}', RemoveFavoriteProductClientController::class)
+            ->name('clients.remove-favorite-product');
     });
 });
