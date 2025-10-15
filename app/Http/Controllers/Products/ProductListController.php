@@ -11,15 +11,6 @@ class ProductListController extends Controller
     {
         $response = Http::get('https://fakestoreapi.com/products');
         $response->failed();
-        $result = collect($response->json())->map(function ($item) {
-            return [
-                'id' => $item['id'],
-                'title' => $item['title'],
-                'image' => $item['image'],
-                'price' => $item['price'],
-                'review' => $item['rating']['rate'],
-            ];
-        });
-        return response()->json(['data' => $result->toArray()]);
+        return response()->json(['data' => $response->json()]);
     }
 }
