@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Clients\ClientAddFavoriteProductController;
 use App\Http\Controllers\Clients\ClientDeleteController;
 use App\Http\Controllers\Clients\ClientUpdateController;
 use App\Http\Controllers\CreateClientController;
@@ -22,5 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     Route::prefix('products')->group(function () {
         Route::get('/', ProductListController::class)->name('products.list');
+        Route::post('add-to-favorite/{productId}', ClientAddFavoriteProductController::class)
+            ->name('clients.add-favorite-product');
     });
 });
