@@ -6,7 +6,7 @@ use App\Http\Controllers\Clients\ClientDeleteController;
 use App\Http\Controllers\Clients\ClientDetailController;
 use App\Http\Controllers\Clients\ClientFavoriteProductController;
 use App\Http\Controllers\Clients\ClientUpdateController;
-use App\Http\Controllers\CreateClientController;
+use App\Http\Controllers\Clients\CreateClientController;
 use App\Http\Controllers\Products\ProductListController;
 use App\Http\Controllers\Products\RemoveFavoriteProductClientController;
 use Illuminate\Http\Request;
