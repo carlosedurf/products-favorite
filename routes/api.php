@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Clients\ClientAddFavoriteProductController;
 use App\Http\Controllers\Clients\ClientDeleteController;
+use App\Http\Controllers\Clients\ClientDetailController;
 use App\Http\Controllers\Clients\ClientUpdateController;
 use App\Http\Controllers\CreateClientController;
 use App\Http\Controllers\Products\ProductListController;
@@ -19,6 +20,7 @@ Route::post('/login', LoginController::class)->name('login');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('client')->group(function () {
+        Route::get('/me', ClientDetailController::class)->name('clients.detail');
         Route::put('/{user}', ClientUpdateController::class)->name('clients.update');
         Route::delete('/', ClientDeleteController::class)->name('clients.delete');
     });
