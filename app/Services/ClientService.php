@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\DTO\UserCreateDTO;
+use App\DTO\UserUpdateDTO;
+use App\Http\Requests\Clients\ClientUpdateRequest;
 use App\Http\Requests\Clients\CreateClientRequest;
 use App\Interfaces\Repositories\ClientRepositoryInterface;
 use App\Interfaces\Services\ClientServiceInterface;
@@ -22,5 +24,11 @@ readonly class ClientService implements ClientServiceInterface
     public function getLoggedUser(): User
     {
         return auth()->user();
+    }
+
+    public function update(User $user, ClientUpdateRequest $clientUpdateRequest): User
+    {
+        $input = new UserUpdateDTO($clientUpdateRequest->name);
+        return $this->clientRepository->update($user, $input);
     }
 }
