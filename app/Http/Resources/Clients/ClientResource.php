@@ -11,6 +11,7 @@ class ClientResource extends JsonResource
     public function __construct(User $user)
     {
         parent::__construct($user);
+        self::$wrap = 'data';
     }
 
     public function toArray(Request $request): array
