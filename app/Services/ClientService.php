@@ -18,4 +18,9 @@ readonly class ClientService implements ClientServiceInterface
         $input = new UserCreateDTO($clientRequest->name, new Email($clientRequest->email), $clientRequest->password);
         return $this->clientRepository->create($input);
     }
+
+    public function getLoggedUser(): User
+    {
+        return auth()->user();
+    }
 }

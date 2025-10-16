@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Clients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Clients\ClientResource;
+use App\Interfaces\Services\ClientServiceInterface;
 
 class ClientDetailController extends Controller
 {
+    public function __construct(private readonly ClientServiceInterface $service) {}
+
     public function __invoke()
     {
-        $user = auth()->user();
-        return new ClientResource($user);
+        return new ClientResource($this->service->getLoggedUser());
     }
 }
