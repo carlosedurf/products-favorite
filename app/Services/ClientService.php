@@ -54,4 +54,10 @@ readonly class ClientService implements ClientServiceInterface
         $this->clientRepository->addProductFavorite($user, $productId);
         return $product;
     }
+
+    public function delete(): bool
+    {
+        $user = auth()->user();
+        return $this->clientRepository->delete($user);
+    }
 }

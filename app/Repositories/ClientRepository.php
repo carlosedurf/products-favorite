@@ -33,4 +33,9 @@ class ClientRepository implements ClientRepositoryInterface
             'product_id' => $productId,
         ]);
     }
+
+    public function delete(User $user): bool
+    {
+        return $user->delete();
+    }
 }

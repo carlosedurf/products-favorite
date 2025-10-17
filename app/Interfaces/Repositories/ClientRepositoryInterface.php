@@ -14,4 +14,6 @@ interface ClientRepositoryInterface
     public function update(User $user, UserUpdateDTO $userUpdateDTO): User;
 
     public function addProductFavorite(User $user, int $productId): FavoriteProduct;
+
+    public function delete(User $user): bool;
 }

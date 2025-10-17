@@ -16,4 +16,6 @@ interface ClientServiceInterface
     public function getLoggedUser(): User;
 
     public function addFavoriteProduct(int $productId): Product;
+
+    public function delete(): bool;
 }
