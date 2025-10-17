@@ -2,6 +2,7 @@
 
 namespace App\Interfaces\Services;
 
+use App\Entities\Product;
 use App\Http\Requests\Clients\ClientUpdateRequest;
 use App\Http\Requests\Clients\CreateClientRequest;
 use App\Models\User;
@@ -13,4 +14,6 @@ interface ClientServiceInterface
     public function update(User $user, ClientUpdateRequest $clientUpdateRequest): User;
 
     public function getLoggedUser(): User;
+
+    public function addFavoriteProduct(int $productId): Product;
 }

@@ -3,27 +3,23 @@
 namespace App\Http\Controllers\Clients;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Http;
+use App\Http\Resources\ErrorResource;
+use App\Http\Resources\ProductResource;
+use App\Interfaces\Services\ClientServiceInterface;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 class ClientAddFavoriteProductController extends Controller
 {
-    public function __invoke(int $productId)
+    public function __construct(private readonly ClientServiceInterface $service) {}
+
+    public function __invoke(int $productId): ProductResource|ErrorResource
     {
-        $response = Http::get('https://fakestoreapi.com/products/' . $productId);
-        $response->failed();
-        $result = $response->json();
-        $user = auth()->user();
-        if ($user->favorite()->where('product_id', $productId)->exists()) {
-            return response()->json(['message' => 'Favorite product already exists'], Response::HTTP_BAD_REQUEST);
+        try {
+            $product = $this->service->addFavoriteProduct($productId);
+            return new ProductResource($product);
+        } catch (Throwable $error) {
+            return new ErrorResource($error->getMessage(), Response::HTTP_BAD_REQUEST);
         }
-        $user->favorite()->create(['product_id' => $productId]);
-        return response()->json(['data' => [
-            'id' => $result['id'],
-            'title' => $result['title'],
-            'image' => $result['image'],
-            'price' => $result['price'],
-            'review' => $result['rating']['rate'],
-        ]]);
     }
 }

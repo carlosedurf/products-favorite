@@ -4,6 +4,7 @@ namespace App\Interfaces\Repositories;
 
 use App\DTO\UserCreateDTO;
 use App\DTO\UserUpdateDTO;
+use App\Models\FavoriteProduct;
 use App\Models\User;
 
 interface ClientRepositoryInterface
@@ -11,4 +12,6 @@ interface ClientRepositoryInterface
     public function create(UserCreateDTO $userCreateDTO): User;
 
     public function update(User $user, UserUpdateDTO $userUpdateDTO): User;
+
+    public function addProductFavorite(User $user, int $productId): FavoriteProduct;
 }

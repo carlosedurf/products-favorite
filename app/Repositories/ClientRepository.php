@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\DTO\UserCreateDTO;
 use App\DTO\UserUpdateDTO;
 use App\Interfaces\Repositories\ClientRepositoryInterface;
+use App\Models\FavoriteProduct;
 use App\Models\User;
 
 class ClientRepository implements ClientRepositoryInterface
@@ -23,5 +24,13 @@ class ClientRepository implements ClientRepositoryInterface
         $user->name = $userUpdateDTO->name;
         $user->save();
         return $user;
+    }
+
+    public function addProductFavorite(User $user, int $productId): FavoriteProduct
+    {
+        return FavoriteProduct::query()->create([
+            'user_id' => $user->id,
+            'product_id' => $productId,
+        ]);
     }
 }
