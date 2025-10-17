@@ -2,9 +2,6 @@
 
 namespace App\Interfaces\Adapters;
 
-use App\Enum\ClientProductEnum;
-use Illuminate\Support\Collection;
-
 interface ClientProductCacheAdapterInterface
 {
     public function clear(string $key): void;

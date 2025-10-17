@@ -3,7 +3,6 @@
 namespace App\Adapters;
 
 use App\Interfaces\Adapters\ClientProductCacheAdapterInterface;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 class ClientProductCacheAdapter implements ClientProductCacheAdapterInterface
