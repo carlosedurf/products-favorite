@@ -15,7 +15,7 @@ it('should return a list of products', function () {
         ->whereNotNull('data.0.title')
         ->whereNotNull('data.0.image')
         ->whereNotNull('data.0.price')
-        ->whereNotNull('data.0.rating.rate')
+        ->whereNotNull('data.0.review')
         ->etc()
     );
 });
