@@ -14,6 +14,7 @@ use App\Interfaces\Repositories\ProductRepositoryInterface;
 use App\Interfaces\Services\ClientServiceInterface;
 use App\Models\User;
 use App\Types\Email;
+use Illuminate\Support\Collection;
 
 readonly class ClientService implements ClientServiceInterface
 {
@@ -59,5 +60,17 @@ readonly class ClientService implements ClientServiceInterface
     {
         $user = auth()->user();
         return $this->clientRepository->delete($user);
+    }
+
+    public function getFavoriteLoggedUser(): Collection
+    {
+        $result = new Collection();
+        $user = auth()->user();
+        $favorites = $this->productRepository->getFavoriteProductByUser($user);
+        foreach ($favorites as $favorite) {
+            $product = $this->productAdapter->getById($favorite->product_id);
+            $result->push($product);
+        }
+        return $result;
     }
 }

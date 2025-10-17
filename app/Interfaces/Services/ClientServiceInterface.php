@@ -6,6 +6,7 @@ use App\Entities\Product;
 use App\Http\Requests\Clients\ClientUpdateRequest;
 use App\Http\Requests\Clients\CreateClientRequest;
 use App\Models\User;
+use Illuminate\Support\Collection;
 
 interface ClientServiceInterface
 {
@@ -18,4 +19,6 @@ interface ClientServiceInterface
     public function addFavoriteProduct(int $productId): Product;
 
     public function delete(): bool;
+
+    public function getFavoriteLoggedUser(): Collection;
 }

@@ -12,6 +12,7 @@ class ClientDetailController extends Controller
 
     public function __invoke()
     {
-        return new ClientResource($this->service->getLoggedUser());
+        $client = $this->service->getLoggedUser();
+        return new ClientResource($client);
     }
 }
