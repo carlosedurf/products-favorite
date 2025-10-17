@@ -38,4 +38,9 @@ class ClientRepository implements ClientRepositoryInterface
     {
         return $user->delete();
     }
+
+    public function removeProductFavoriteUser(User $user, int $productId): bool
+    {
+        return $user->favorite()->where('product_id', $productId)->delete();
+    }
 }

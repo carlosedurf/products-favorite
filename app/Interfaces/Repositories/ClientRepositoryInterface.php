@@ -16,4 +16,6 @@ interface ClientRepositoryInterface
     public function addProductFavorite(User $user, int $productId): FavoriteProduct;
 
     public function delete(User $user): bool;
+
+    public function removeProductFavoriteUser(User $user, int $productId): bool;
 }

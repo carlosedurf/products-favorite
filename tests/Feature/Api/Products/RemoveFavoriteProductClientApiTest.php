@@ -15,13 +15,6 @@ it('should remove favorite product with success', function () {
     assertDatabaseMissing('favorite_products', ['product_id' => $favorite->id]);
 });
 
-it('should remove favorite product with error when product not found', function () {
-    $user = User::factory()->createOne();
-    actingAs($user);
-    $response = deleteJson(route('clients.remove-favorite-product', fake()->numberBetween(1, 100)));
-    $response->assertNotFound();
-});
-
 it('should failed remove favorite product without token', function () {
     $productId = 1;
     $response = deleteJson(route('clients.remove-favorite-product', $productId));

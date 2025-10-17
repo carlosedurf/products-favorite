@@ -3,15 +3,17 @@
 namespace App\Http\Controllers\Products;
 
 use App\Http\Controllers\Controller;
-use App\Models\FavoriteProduct;
+use App\Interfaces\Services\ClientServiceInterface;
 
 class RemoveFavoriteProductClientController extends Controller
 {
+    public function __construct(private readonly ClientServiceInterface $service)
+    {
+    }
+
     public function __invoke(int $productId)
     {
-        $user = auth()->user();
-        $favoriteProduct = $user->favorite()->where('product_id', $productId)->firstOrFail();
-        $favoriteProduct->delete();
+        $this->service->removeFavoriteProductByLoggedUser($productId);
         return response()->noContent();
     }
 }

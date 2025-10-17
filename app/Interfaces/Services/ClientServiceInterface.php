@@ -21,4 +21,6 @@ interface ClientServiceInterface
     public function delete(): bool;
 
     public function getFavoriteLoggedUser(): Collection;
+
+    public function removeFavoriteProductByLoggedUser(int $productId): bool;
 }
