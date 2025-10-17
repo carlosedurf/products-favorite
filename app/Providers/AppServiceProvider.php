@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Adapters\ClientProductCacheAdapter;
 use App\Adapters\ProductAdapter;
+use App\Interfaces\Adapters\ClientProductCacheAdapterInterface;
 use App\Interfaces\Adapters\ProductAdapterInterface;
 use App\Interfaces\Repositories\ClientRepositoryInterface;
 use App\Interfaces\Repositories\ProductRepositoryInterface;
@@ -23,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(LoginServiceInterface::class, LoginService::class);
         $this->app->bind(ProductAdapterInterface::class, ProductAdapter::class);
         $this->app->bind(ProductRepositoryInterface::class, ProductRepository::class);
+        $this->app->bind(ClientProductCacheAdapterInterface::class, ClientProductCacheAdapter::class);
     }
 
     public function boot(): void {}

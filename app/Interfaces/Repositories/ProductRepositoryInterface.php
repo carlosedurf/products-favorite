@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 
 interface ProductRepositoryInterface
 {
-    public function getProductById(int $productId): ?FavoriteProduct;
+    public function getProductById(User $user, int $productId): ?FavoriteProduct;
 
     public function getFavoriteProductByUser(User $user): Collection;
 }
