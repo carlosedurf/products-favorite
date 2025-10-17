@@ -26,3 +26,13 @@ Você pode executar o projeto de duas formas: via Docker (recomendado, com Larav
 ## Configuração do ambiente (.env)
 
 Copie o arquivo de exemplo e ajuste as variáveis:
+
+
+## Instalação do ambiente
+
+- git clone https://github.com/cerf/my-products.git
+- cd my-products
+- cp .env.example .env
+- docker-compose up -d --build
+- docker-compose exec laravel composer install
+- docker-compose exec laravel php artisan migrate
